@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh"><head>
+<meta charset="UTF-8"><style id="qw-theme">:root {
+  --contextual-navbar-foreground-color: #000000 !important;
+  --connection-foreground-color: #FFFFFF !important;
+  --automation-foreground-color: #FFFFFF !important;
+  --global-navbar-background-color: #F3F3F7 !important;
+  --accent-foreground-color: #FFFFFF !important;
+  --primary-foreground-color: #000000 !important;
+  --measure-foreground-color: #CB7600 !important;
+  --dimension-foreground-color: #1B84BF !important;
+  --warning-background-color: #FF9800 !important;
+  --warning-foreground-color: #000000 !important;
+  --success-background-color: #27700E !important;
+  --info-foreground-color: #FFFFFF !important;
+  --secondary-foreground-color: #000000 !important;
+  --info-background-color: #2196F3 !important;
+  --measure-background-color: #FFF8EF !important;
+  --contextual-navbar-background-color: #FFFFFF !important;
+  --accent-background-color: #4200DB !important;
+  --visualization-background-color: #6842FF !important;
+  --connection-background-color: #FF4B14 !important;
+  --secondary-background-color: #F9F9FB !important;
+  --danger-background-color: #C82745 !important;
+  --automation-background-color: #D600BA !important;
+  --success-foreground-color: #FFFFFF !important;
+  --danger-foreground-color: #FFFFFF !important;
+  --dimension-background-color: #EEF8FF !important;
+  --insight-foreground-color: #FFFFFF !important;
+  --primary-background-color: #FFFFFF !important;
+  --insight-background-color: #78008A !important;
+  --visualization-foreground-color: #FFFFFF !important;
+  --global-navbar-foreground-color: #5A5A5B !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: 720px !important;
+  --color-bg: #faf9fc !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #131920 !important;
+  --color-navbar-divider: rgba(0, 0, 0, .12) !important;
+  --color-leftnav-bg: #ffffff !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #ffffff !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: rgba(0, 0, 0, .12) !important;
+  --color-border-light: rgba(0, 0, 0, .06) !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: rgba(255, 255, 255, 0) !important;
+  --color-primary: #4200db !important;
+  --color-primary-dark: #35009e !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: #e8e6ff !important;
+  --color-primary-hover-border: #35009e !important;
+  --color-nav-icon-active: #4200db !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-focus-ring: #4200db !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200db !important;
+  --color-accent-foreground: #4200db !important;
+  --color-accent-dark: #35009e !important;
+  --color-accent-light: #e8e6ff !important;
+  --color-accent-inverse: #ffffff !important;
+  --color-link: #4200db !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #F3F3F7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text: #131920 !important;
+  --color-text-secondary: #5e5e5e !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: #656871 !important;
+  --color-text-on-primary: #ffffff !important;
+  --color-success: #00802f !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #db0000 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #ffffff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #f2b100 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #006ce0 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #ffffff !important;
+  --color-overlay: rgba(0, 0, 0, .5) !important;
+  --color-shadow: rgba(0, 0, 0, .08) !important;
+  --color-hover: rgba(0, 0, 0, .05) !important;
+  --color-tooltip-bg: rgba(0, 0, 0, .85) !important;
+  --color-tooltip-text: #ffffff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: rgba(66, 0, 219, .4) !important;
+  --color-voice-red-glow: rgba(219, 0, 0, .4) !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .05) !important;
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, .08) !important;
+  --shadow-lg: 0 4px 16px 4px rgba(0, 0, 0, .16), 0 2px 6px 1px rgba(0, 0, 0, .16) !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #F3F3F7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #F3F3F7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338CA !important;
+  --qs-data-cat-02: #D97706 !important;
+  --qs-data-cat-03: #0891B2 !important;
+  --qs-data-cat-04: #8B5CF6 !important;
+  --qs-data-cat-05: #15803D !important;
+  --qs-data-cat-06: #0C4A6E !important;
+  --qs-data-cat-07: #D946EF !important;
+  --qs-data-cat-08: #65A30D !important;
+  --qs-data-cat-09: #1D4ED8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #C2410C !important;
+  --qs-data-cat-12: #115E59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: #656871 !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #db9200 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+  --react-pdf-text-layer: 1 !important;
+  --highlight-bg-color: rgba(180, 0, 170, 1) !important;
+  --highlight-selected-bg-color: rgba(0, 100, 0, 1) !important;
+  --react-pdf-annotation-layer: 1 !important;
+  --annotation-unfocused-field-background: url("data:image/svg+xml;charset=UTF-8,<svg width='1px' height='1px' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' style='fill:rgba(0, 54, 255, 0.13);'/></svg>") !important;
+  --input-focus-border-color: Highlight !important;
+  --input-focus-outline: 1px solid Canvas !important;
+  --input-unfocused-border-color: transparent !important;
+  --input-disabled-border-color: transparent !important;
+  --input-hover-border-color: black !important;
+  --link-outline: none !important;
+}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENDER MAGNOLIA · 彩窗纹章（发光版）</title>
+<style nonce="hsC9Ir31z66F5l07jAu9sQ==">
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#111417;color:#e0e0e0;margin:0;padding:2em;display:flex;justify-content:center;min-height:100vh;box-sizing:border-box}
+  .card{background:#1c2024;border-radius:20px;box-shadow:0 15px 45px rgba(0,0,0,.5);width:100%;max-width:760px;padding:2.2em;border:1px solid rgba(255,255,255,.08)}
+  h1{text-align:center;color:#fff;margin:0 0 .3em;font-weight:600;font-size:2em;letter-spacing:.05em}
+  .sub{text-align:center;color:#8a9399;margin:0 0 1.5em;font-size:.9em}
+  .stage{background:#05080a;border-radius:14px;padding:16px;display:flex;justify-content:center;align-items:center;box-shadow:inset 0 4px 18px rgba(0,0,0,.7);margin-bottom:1.5em;transition:aspect-ratio .2s}
+  .stage svg{width:100%;height:auto;display:block}
+  .row{display:flex;align-items:center;gap:1em;margin:.6em 0}
+  .row label{min-width:6.5em;font-size:.9em;color:#a0a7ad}
+  .row input[type=range]{flex:1;accent-color:var(--accent,#22e4f0)}
+  .row .val{min-width:3em;text-align:right;color:#fff;font-weight:600}
+  .swatches{display:flex;gap:.5em;flex-wrap:wrap}
+  .sw{width:28px;height:28px;border-radius:50%;border:2px solid #333;cursor:pointer}
+  .sw.on{border-color:#fff}
+  .btns{display:flex;gap:.7em;flex-wrap:wrap;margin-top:1.2em;padding-top:1.2em;border-top:1px solid rgba(255,255,255,.08)}
+  button{background:#2b3238;color:#eee;border:1px solid #48525a;border-radius:8px;padding:.55em 1em;cursor:pointer;font-size:.9em}
+  button:hover{background:#36404a}
+  button.primary{background:var(--accent,#22e4f0);color:#04161a;border-color:transparent;font-weight:600}
+  .breath .glow-layer{animation:breath 3.2s ease-in-out infinite}
+  @keyframes breath{0%,100%{opacity:.55}50%{opacity:1}}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>ENDER MAGNOLIA</h1>
+  <p class="sub">Bloom in the Mist · 彩窗纹章（魔力发光版）</p>
+  <div class="stage" id="stage">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 660" id="mag-svg">
+      <title>Ender Magnolia Crest</title>
+      <defs>
+        <filter id="mag-glow" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b1"></feGaussianBlur>
+          <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b2"></feGaussianBlur>
+          <feComponentTransfer in="b2" result="b2a"><feFuncA id="mag-glow-amp" type="linear" slope="1.6"></feFuncA></feComponentTransfer>
+          <feMerge><feMergeNode in="b2a"></feMergeNode><feMergeNode in="b1"></feMergeNode></feMerge>
+        </filter>
+      </defs>
+      <rect id="mag-bg" x="-400" y="-100" width="1460" height="860" fill="#05080a" style="display: none;"></rect>
+      <g id="mag-art" color="#22e4f0">
+        <g class="glow-layer" filter="url(#mag-glow)"><use href="#mag-geo"></use></g>
+        <g id="mag-geo-wrap">
+          <g id="mag-geo">
+
+                            <g transform="translate(330 330) scale(0.72)">
+                                <g transform="rotate(45)">
+                                    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M -247.00,0.00 L -142.86,42.32 M -15.00,-247.00 L -49.00,-174.00 L -88.00,-159.00 M 32.79,166.31 L 84.70,146.34 M 247.00,183.00 L 164.90,140.47 M 123.10,41.79 L 141.09,47.89 M -247.00,-157.00 L -63.00,-63.00 M -159.00,-88.00 L -63.00,-63.00 M 183.00,247.00 L 140.47,164.90 M -15.00,247.00 L -49.00,174.00 L -88.00,159.00 M 25.36,127.50 L 29.07,146.14 M 41.79,-123.10 L 47.89,-141.09 M -123.10,-41.79 L -141.09,-47.89 M -33.00,-33.00 L -33.00,33.00 M -247.00,0.00 L -142.86,-42.32 M 15.00,-247.00 L 49.00,-174.00 L 88.00,-159.00 M 33.00,33.00 L 111.80,66.45 M -8.50,-129.72 L -9.75,-148.68 M -57.50,-116.59 L -65.90,-133.63 M -116.59,-57.50 L -133.63,-65.90 M -159.00,-88.00 L -168.00,-168.00 M -25.36,-127.50 L -29.07,-146.14 M -247.00,157.00 L -63.00,63.00 M -8.50,129.72 L -9.75,148.68 M -88.00,-159.00 L -168.00,-168.00 M -57.50,116.59 L -65.90,133.63 M 247.00,213.00 L 168.49,172.33 M 32.79,-166.31 L 84.70,-146.34 M -6.50,6.50 L -23.00,6.50 L -23.00,-6.50 L -6.50,-6.50 M -129.72,8.50 L -148.68,9.75 M 33.00,-33.00 L 66.45,-111.80 M 88.00,-159.00 L 168.00,-168.00 M -157.00,247.00 L -63.00,63.00 M 247.00,-213.00 L 168.49,-172.33 M 0.00,-247.00 L 42.32,-142.86 M -129.72,-8.50 L -148.68,-9.75 M -116.59,57.50 L -133.63,65.90 M 0.00,247.00 L -42.32,142.86 M -88.00,159.00 L -168.00,168.00 M -159.00,88.00 L -168.00,168.00 M -41.79,-123.10 L -47.89,-141.09 M 116.59,57.50 L 133.63,65.90 M -247.00,-15.00 L -174.00,-49.00 L -159.00,-88.00 M 25.36,-127.50 L 29.07,-146.14 M 6.50,6.50 L 23.00,6.50 L 23.00,-6.50 L 6.50,-6.50 M 129.72,-8.50 L 148.68,-9.75 M -88.00,-159.00 L -63.00,-63.00 M 15.00,247.00 L 49.00,174.00 L 88.00,159.00 M 8.50,-129.72 L 9.75,-148.68 M 247.00,15.00 L 174.00,49.00 L 159.00,88.00 M 159.00,88.00 L 168.00,168.00 M 157.00,-247.00 L 63.00,-63.00 M 8.50,129.72 L 9.75,148.68 M -32.79,166.31 L -84.70,146.34 M -166.31,32.79 L -146.34,84.70 M 247.00,-183.00 L 164.90,-140.47 M -213.00,247.00 L -172.33,168.49 M -33.00,-33.00 L -66.45,-111.80 M 116.59,-57.50 L 133.63,-65.90 M 159.00,-88.00 L 168.00,-168.00 M 183.00,-247.00 L 140.47,-164.90 M -127.50,25.36 L -146.14,29.07 M -33.00,-33.00 L 33.00,-33.00 M -247.00,-183.00 L -164.90,-140.47 M 127.50,25.36 L 146.14,29.07 M 33.00,-33.00 L 33.00,33.00 M 88.00,159.00 L 63.00,63.00 M -247.00,-213.00 L -168.49,-172.33 M 127.50,-25.36 L 146.14,-29.07 M 6.50,-6.50 L 6.50,6.50 M 123.10,-41.79 L 141.09,-47.89 M 247.00,0.00 L 142.86,42.32 M 159.00,-88.00 L 63.00,-63.00 M -183.00,247.00 L -140.47,164.90 M -6.50,6.50 L 6.50,6.50 M -33.00,33.00 L 33.00,33.00 M 213.00,247.00 L 172.33,168.49 M 57.50,-116.59 L 65.90,-133.63 M -213.00,-247.00 L -172.33,-168.49 M 6.50,6.50 L 6.50,23.00 L -6.50,23.00 L -6.50,6.50 M 88.00,-159.00 L 63.00,-63.00 M 247.00,157.00 L 63.00,63.00 M 6.50,-6.50 L 6.50,-23.00 L -6.50,-23.00 L -6.50,-6.50 M 0.00,-247.00 L -42.32,-142.86 M 57.50,116.59 L 65.90,133.63 M -247.00,183.00 L -164.90,140.47 M 41.79,123.10 L 47.89,141.09 M 33.00,-33.00 L 111.80,-66.45 M 247.00,0.00 L 142.86,-42.32 M -33.00,33.00 L -66.45,111.80 M -127.50,-25.36 L -146.14,-29.07 M -247.00,213.00 L -168.49,172.33 M -6.50,-6.50 L -6.50,6.50 M 0.00,247.00 L 42.32,142.86 M -183.00,-247.00 L -140.47,-164.90 M -32.79,-166.31 L -84.70,-146.34 M 33.00,33.00 L 66.45,111.80 M -33.00,33.00 L -111.80,66.45 M 88.00,159.00 L 168.00,168.00 M -123.10,41.79 L -141.09,47.89 M 247.00,-15.00 L 174.00,-49.00 L 159.00,-88.00 M 166.31,-32.79 L 146.34,-84.70 M -88.00,159.00 L -63.00,63.00 M -159.00,88.00 L -63.00,63.00 M -166.31,-32.79 L -146.34,-84.70 M 157.00,247.00 L 63.00,63.00 M -25.36,127.50 L -29.07,146.14 M -247.00,15.00 L -174.00,49.00 L -159.00,88.00 M 159.00,88.00 L 63.00,63.00 M 247.00,-157.00 L 63.00,-63.00 M 213.00,-247.00 L 172.33,-168.49 M -41.79,123.10 L -47.89,141.09 M 129.72,8.50 L 148.68,9.75 M -6.50,-6.50 L 6.50,-6.50 M 166.31,32.79 L 146.34,84.70 M -33.00,-33.00 L -111.80,-66.45 M -157.00,-247.00 L -63.00,-63.00 M -74.28,-106.69 A 130 130 0 0 1 74.28,-106.69 M 106.69,-74.28 A 130 130 0 0 1 106.69,74.28 M 74.28,106.69 A 130 130 0 0 1 -74.28,106.69 M -106.69,74.28 A 130 130 0 0 1 -106.69,-74.28 M -79.35,-126.12 A 149 149 0 0 1 79.35,-126.12 M 126.12,-79.35 A 149 149 0 0 1 126.12,79.35 M 79.35,126.12 A 149 149 0 0 1 -79.35,126.12 M -126.12,79.35 A 149 149 0 0 1 -126.12,-79.35"></path><rect x="-317" y="-317" width="634" height="634" fill="none" stroke-width="1.6"></rect><rect x="-285" y="-285" width="570" height="570" fill="none" stroke-width="5"></rect><rect x="-279" y="-279" width="558" height="558" fill="none" stroke-width="1.6"></rect><rect x="-247" y="-247" width="494" height="494" fill="none" stroke-width="1.8"></rect><path d="M -247,-247 L -279,-247 M -247,-247 L -247,-279 M -247,247 L -279,247 M -247,247 L -247,279 M 247,-247 L 279,-247 M 247,-247 L 247,-279 M 247,247 L 279,247 M 247,247 L 247,279"></path></g><g fill="currentColor"><circle cx="206" cy="83" r="2.6"></circle><circle cx="-206" cy="-83" r="2.6"></circle><circle cx="-83" cy="206" r="2.6"></circle><circle cx="206" cy="-83" r="2.6"></circle><circle cx="-83" cy="-206" r="2.6"></circle><circle cx="83" cy="206" r="2.6"></circle><circle cx="-206" cy="83" r="2.6"></circle><circle cx="83" cy="-206" r="2.6"></circle></g><g class="mag-petals" fill="currentColor" fill-opacity="0.95"><path d="M -7.00,-50.00 L -37.00,-50.00 L -42.00,-86.00 L -30.00,-102.00 L -14.00,-96.00 L -6.00,-80.00 Z"></path><path d="M -50.00,7.00 L -50.00,37.00 L -86.00,42.00 L -102.00,30.00 L -96.00,14.00 L -80.00,6.00 Z"></path><path d="M 7.00,50.00 L 37.00,50.00 L 42.00,86.00 L 30.00,102.00 L 14.00,96.00 L 6.00,80.00 Z"></path><path d="M -7.00,50.00 L -37.00,50.00 L -42.00,86.00 L -30.00,102.00 L -14.00,96.00 L -6.00,80.00 Z"></path><path d="M 7.00,-50.00 L 37.00,-50.00 L 42.00,-86.00 L 30.00,-102.00 L 14.00,-96.00 L 6.00,-80.00 Z"></path><path d="M 50.00,7.00 L 50.00,37.00 L 86.00,42.00 L 102.00,30.00 L 96.00,14.00 L 80.00,6.00 Z"></path><path d="M 50.00,-7.00 L 50.00,-37.00 L 86.00,-42.00 L 102.00,-30.00 L 96.00,-14.00 L 80.00,-6.00 Z"></path><path d="M -50.00,-7.00 L -50.00,-37.00 L -86.00,-42.00 L -102.00,-30.00 L -96.00,-14.00 L -80.00,-6.00 Z"></path></g>
+                                </g>
+                                <g id="mag-wings" fill="none" stroke="currentColor" stroke-width="2.4" style="display: none;">
+                                    <path d="M -588,-157 L -431,0 L -588,157 L -745,0 Z M -588,-141 L -447,0 L -588,141 L -729,0 Z M -472,-90 L -382,0 L -472,90 L -562,0 Z M -472,-82 L -390,0 L -472,82 L -554,0 Z M -793,-69 L -518,-69 M -793,69 L -518,69 M -763,-34 L -563,-34 M -763,34 L -563,34 M -763,0 L -563,0 M -828,100 L -628,-100 M -828,-100 L -628,100 M 588,-157 L 745,0 L 588,157 L 431,0 Z M 588,-141 L 729,0 L 588,141 L 447,0 Z M 472,-90 L 562,0 L 472,90 L 382,0 Z M 472,-82 L 554,0 L 472,82 L 390,0 Z M 793,-69 L 518,-69 M 793,69 L 518,69 M 763,-34 L 563,-34 M 763,34 L 563,34 M 763,0 L 563,0 M 828,100 L 628,-100 M 828,-100 L 628,100"></path>
+                                </g>
+                            </g>
+                        
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="row"><label>魔力颜色</label>
+    <div class="swatches" id="swatches"></div>
+    <input type="color" id="mag-color" value="#22e4f0" title="自定义颜色">
+  </div>
+  <div class="row"><label>发光强度</label><input type="range" id="mag-glow-s" min="0" max="100" value="60"><span class="val" id="mag-glow-v">60</span></div>
+  <div class="row"><label>光晕范围</label><input type="range" id="mag-glow-r" min="2" max="30" value="10"><span class="val" id="mag-glow-rv">10</span></div>
+  <div class="row"><label>线条亮度</label><input type="range" id="mag-line" min="20" max="100" value="85"><span class="val" id="mag-line-v">85</span></div>
+  <div class="row"><label>花瓣亮度</label><input type="range" id="mag-petal" min="0" max="100" value="95"><span class="val" id="mag-petal-v">95</span></div>
+  <div class="row"><label><input type="checkbox" id="mag-breath"> 呼吸闪烁</label>
+    <label><input type="checkbox" id="mag-wings-toggle"> 显示两翼</label>
+    <label><input type="checkbox" id="mag-bg-toggle"> 导出带深色底</label></div>
+
+  <div class="btns">
+    <button class="primary" id="exp-glow">导出 SVG（发光）</button>
+    <button id="exp-flat">导出 SVG（纯线稿）</button>
+    <button id="mag-reset">还原默认</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const svg = $('mag-svg'), art = $('mag-art'), stage = $('stage');
+  const PRESETS = [['魔力青','#22e4f0'],['月白','#e8f4ff'],['冷蓝','#4d8dff'],['雾紫','#b48cff'],['烛金','#ffcf6b'],['绯红','#ff5a6e']];
+  const DEF = {color:'#22e4f0', glow:60, r:10, line:85, petal:95};
+  const sw = $('swatches');
+  PRESETS.forEach(([n,c]) => { const d=document.createElement('div'); d.className='sw'; d.title=n; d.style.background=c; d.dataset.c=c; d.onclick=()=>{ $('mag-color').value=c; update(); }; sw.appendChild(d); });
+
+  const update = () => {
+    const c = $('mag-color').value, g = +$('mag-glow-s').value, r = +$('mag-glow-r').value, l = +$('mag-line').value, p = +$('mag-petal').value;
+    $('mag-glow-v').textContent=g; $('mag-glow-rv').textContent=r; $('mag-line-v').textContent=l; $('mag-petal-v').textContent=p;
+    art.setAttribute('color', c);
+    document.documentElement.style.setProperty('--accent', c);
+    sw.querySelectorAll('.sw').forEach(s => s.classList.toggle('on', s.dataset.c.toLowerCase()===c.toLowerCase()));
+    const blurs = svg.querySelectorAll('#mag-glow feGaussianBlur');
+    blurs[0].setAttribute('stdDeviation', (r*0.3).toFixed(2));
+    blurs[1].setAttribute('stdDeviation', r);
+    $('mag-glow-amp').setAttribute('slope', (g/100*2.6).toFixed(2));
+    svg.querySelector('.glow-layer').style.display = g>0 ? '' : 'none';
+    $('mag-geo-wrap').setAttribute('opacity', (l/100).toFixed(2));
+    svg.querySelectorAll('.mag-petals').forEach(e => e.setAttribute('fill-opacity', (p/100).toFixed(2)));
+    stage.classList.toggle('breath', $('mag-breath').checked);
+    const wings = $('mag-wings-toggle').checked;
+    $('mag-wings') && ($('mag-wings').style.display = wings ? '' : 'none');
+    svg.setAttribute('viewBox', wings ? '-260 0 1180 660' : '0 0 660 660');
+  };
+  ['mag-color','mag-glow-s','mag-glow-r','mag-line','mag-petal','mag-breath','mag-wings-toggle'].forEach(id => $(id).addEventListener('input', update));
+  $('mag-reset').onclick = () => { $('mag-color').value=DEF.color; $('mag-glow-s').value=DEF.glow; $('mag-glow-r').value=DEF.r; $('mag-line').value=DEF.line; $('mag-petal').value=DEF.petal; $('mag-breath').checked=false; update(); };
+
+  const download = (text, name) => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], {type:'image/svg+xml'}));
+    a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  };
+  const exportSvg = glow => {
+    const clone = svg.cloneNode(true);
+    clone.removeAttribute('id');
+    const vb = svg.getAttribute('viewBox').split(' ').map(Number);
+    clone.setAttribute('width', vb[2]); clone.setAttribute('height', vb[3]);
+    const bg = clone.querySelector('#mag-bg');
+    if ($('mag-bg-toggle').checked) { bg.style.display=''; bg.setAttribute('x',vb[0]); bg.setAttribute('y',vb[1]); bg.setAttribute('width',vb[2]); bg.setAttribute('height',vb[3]); }
+    else bg.remove();
+    const gl = clone.querySelector('.glow-layer');
+    if (!glow) { gl.remove(); clone.querySelector('filter').remove(); } else { gl.style.animation='none'; gl.style.display=''; }
+    if (!$('mag-wings-toggle').checked) clone.querySelector('#mag-wings')?.remove();
+    const wings = $('mag-wings-toggle').checked ? '-with-wings' : '';
+    const text = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(clone);
+    download(text, `ender-magnolia-crest${wings}${glow ? '-glow' : '-lineart'}.svg`);
+  };
+  $('exp-glow').onclick = () => exportSvg(true);
+  $('exp-flat').onclick = () => exportSvg(false);
+  update();
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="zh"><head>
+    <meta charset="UTF-8"><style id="qw-theme">:root {
+  --contextual-navbar-foreground-color: #000000 !important;
+  --connection-foreground-color: #FFFFFF !important;
+  --automation-foreground-color: #FFFFFF !important;
+  --global-navbar-background-color: #F3F3F7 !important;
+  --accent-foreground-color: #FFFFFF !important;
+  --primary-foreground-color: #000000 !important;
+  --measure-foreground-color: #CB7600 !important;
+  --dimension-foreground-color: #1B84BF !important;
+  --warning-background-color: #FF9800 !important;
+  --warning-foreground-color: #000000 !important;
+  --success-background-color: #27700E !important;
+  --info-foreground-color: #FFFFFF !important;
+  --secondary-foreground-color: #000000 !important;
+  --info-background-color: #2196F3 !important;
+  --measure-background-color: #FFF8EF !important;
+  --contextual-navbar-background-color: #FFFFFF !important;
+  --accent-background-color: #4200DB !important;
+  --visualization-background-color: #6842FF !important;
+  --connection-background-color: #FF4B14 !important;
+  --secondary-background-color: #F9F9FB !important;
+  --danger-background-color: #C82745 !important;
+  --automation-background-color: #D600BA !important;
+  --success-foreground-color: #FFFFFF !important;
+  --danger-foreground-color: #FFFFFF !important;
+  --dimension-background-color: #EEF8FF !important;
+  --insight-foreground-color: #FFFFFF !important;
+  --primary-background-color: #FFFFFF !important;
+  --insight-background-color: #78008A !important;
+  --visualization-foreground-color: #FFFFFF !important;
+  --global-navbar-foreground-color: #5A5A5B !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: 720px !important;
+  --color-bg: #faf9fc !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #131920 !important;
+  --color-navbar-divider: rgba(0, 0, 0, .12) !important;
+  --color-leftnav-bg: #ffffff !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #ffffff !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: rgba(0, 0, 0, .12) !important;
+  --color-border-light: rgba(0, 0, 0, .06) !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: rgba(255, 255, 255, 0) !important;
+  --color-primary: #4200db !important;
+  --color-primary-dark: #35009e !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: #e8e6ff !important;
+  --color-primary-hover-border: #35009e !important;
+  --color-nav-icon-active: #4200db !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-focus-ring: #4200db !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200db !important;
+  --color-accent-foreground: #4200db !important;
+  --color-accent-dark: #35009e !important;
+  --color-accent-light: #e8e6ff !important;
+  --color-accent-inverse: #ffffff !important;
+  --color-link: #4200db !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #F3F3F7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text: #131920 !important;
+  --color-text-secondary: #5e5e5e !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: #656871 !important;
+  --color-text-on-primary: #ffffff !important;
+  --color-success: #00802f !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #db0000 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #ffffff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #f2b100 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #006ce0 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #ffffff !important;
+  --color-overlay: rgba(0, 0, 0, .5) !important;
+  --color-shadow: rgba(0, 0, 0, .08) !important;
+  --color-hover: rgba(0, 0, 0, .05) !important;
+  --color-tooltip-bg: rgba(0, 0, 0, .85) !important;
+  --color-tooltip-text: #ffffff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: rgba(66, 0, 219, .4) !important;
+  --color-voice-red-glow: rgba(219, 0, 0, .4) !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .05) !important;
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, .08) !important;
+  --shadow-lg: 0 4px 16px 4px rgba(0, 0, 0, .16), 0 2px 6px 1px rgba(0, 0, 0, .16) !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #F3F3F7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #F3F3F7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338CA !important;
+  --qs-data-cat-02: #D97706 !important;
+  --qs-data-cat-03: #0891B2 !important;
+  --qs-data-cat-04: #8B5CF6 !important;
+  --qs-data-cat-05: #15803D !important;
+  --qs-data-cat-06: #0C4A6E !important;
+  --qs-data-cat-07: #D946EF !important;
+  --qs-data-cat-08: #65A30D !important;
+  --qs-data-cat-09: #1D4ED8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #C2410C !important;
+  --qs-data-cat-12: #115E59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: #656871 !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #db9200 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+  --react-pdf-text-layer: 1 !important;
+  --highlight-bg-color: rgba(180, 0, 170, 1) !important;
+  --highlight-selected-bg-color: rgba(0, 100, 0, 1) !important;
+  --react-pdf-annotation-layer: 1 !important;
+  --annotation-unfocused-field-background: url("data:image/svg+xml;charset=UTF-8,<svg width='1px' height='1px' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' style='fill:rgba(0, 54, 255, 0.13);'/></svg>") !important;
+  --input-focus-border-color: Highlight !important;
+  --input-focus-outline: 1px solid Canvas !important;
+  --input-unfocused-border-color: transparent !important;
+  --input-disabled-border-color: transparent !important;
+  --input-hover-border-color: black !important;
+  --link-outline: none !important;
+}</style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>纹章设计 - 物理遮罩填充 (最终版)</title>
+    <style nonce="hsC9Ir31z66F5l07jAu9sQ==">
+        :root {
+            --emblem-unfilled-color: #FFFFFF; /* 纹章未填充部分的颜色 (白色) */
+            --fill-color: #4dabf7;             /* 填充物的颜色 (蓝色) */
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #1c1c1e;
+            color: #e0e0e0;
+            margin: 0;
+            padding: 2em;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        .主容器 { width: 95%; max-width: 1200px; display: flex; flex-wrap: wrap; justify-content: center; gap: 2.5em; }
+        .设计卡片 { background-color: #2c2c2e; border-radius: 20px; box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4); width: 100%; max-width: 540px; padding: 2.5em; border: 1px solid rgba(255, 255, 255, 0.1); display: flex; flex-direction: column; }
+        h1 { text-align: center; color: #ffffff; margin-top: 0; margin-bottom: 1.5em; font-size: 2.2em; font-weight: 600; }
+        .svg预览区 { background: linear-gradient(145deg, #222222, #1a1a1a); padding: 20px; border-radius: 10px; height: auto; aspect-ratio: 1 / 1; display: flex; justify-content: center; align-items: center; box-shadow: inset 0 4px 15px rgba(0, 0, 0, 0.5); margin-bottom: 1.5em; }
+        .svg预览区 svg { width: 100%; height: 100%; }
+        .控制区 { display: flex; align-items: center; gap: 1em; }
+        .控制区 label { font-size: 0.9em; color: #a0a0a5; }
+        .控制区 input[type="range"] { flex-grow: 1; -webkit-appearance: none; appearance: none; height: 8px; background: #444; border-radius: 5px; outline: none; cursor: pointer; }
+        .控制区 input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; background: var(--fill-color); border-radius: 50%; border: 3px solid #2c2c2e; transition: transform 0.1s; }
+        .控制区 input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; background: var(--fill-color); border-radius: 50%; border: 3px solid #2c2c2e; }
+        .控制区 input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.2); }
+        .控制区 .percentage-display { font-weight: 600; color: #fff; min-width: 45px; text-align: right; }
+        .参数区 { margin-top: 1em; padding-top: 1em; border-top: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 0.7em; }
+        .参数区 .控制区 label { min-width: 5em; }
+        .参数区 select, .重置按钮 { background: #3a3a3c; color: #eee; border: 1px solid #555; border-radius: 6px; padding: 0.35em 0.8em; cursor: pointer; }
+        .重置按钮 { margin-left: auto; }
+        .导出按钮 { margin-top: 1em; align-self: flex-end; background: #3a3a3c; color: #eee; border: 1px solid #555; border-radius: 6px; padding: 0.45em 1em; cursor: pointer; }
+        .导出按钮:hover { background: #4a4a4e; }
+    </style>
+</head>
+<body>
+
+    <div class="主容器">
+        <!-- 白纹章 -->
+        <div class="设计卡片">
+            <h1>白纹章</h1>
+            <div class="svg预览区">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                    <title>白纹章</title>
+                    <defs>
+                        <!-- 步骤1: 定义完整的纹章形状，这将作为我们的“模板” -->
+                        <g id="shape-white-emblem">
+                            <path fill-rule="evenodd" d="M 100,2 L 112,22 L 106,30 L 106,50 A 45 45 0 0 0 150,94 L 170,94 L 178,88 L 198,100 L 178,112 L 170,106 L 150,106 A 45 45 0 0 0 106,150 L 106,170 L 112,178 L 100,198 L 88,178 L 94,170 L 94,150 A 45 45 0 0 0 50,106 L 30,106 L 22,112 L 2,100 L 22,88 L 30,94 L 50,94 A 45 45 0 0 0 94,50 L 94,30 L 88,22 Z M 100,80 A 30 30 0 0 0 120,100 A 30 30 0 0 0 100,120 A 30 30 0 0 0 80,100 A 30 30 0 0 0 100,80 Z"></path>
+                            <path d="M 151.2,86.27 A 53 53 0 0 0 113.73,48.8 L 111.66,56.53 A 45 45 0 0 1 143.47,88.35 Z"></path>
+                            <use href="#final-ring-segment-B" transform="rotate(90, 100, 100)"></use> <use href="#final-ring-segment-B" transform="rotate(180, 100, 100)"></use> <use href="#final-ring-segment-B" transform="rotate(270, 100, 100)"></use>
+                            <path id="final-ring-segment-B" d="M 151.2,86.27 A 53 53 0 0 0 113.73,48.8 L 111.66,56.53 A 45 45 0 0 1 143.47,88.35 Z"></path>
+                            <path d="M 100,35 L 107.5,44.2 L 104,50.1 L 104,70 C 104,75 110,80 110,80 L 90,80 C 90,80 96,75 96,70 L 96,50.1 L 92.5,44.2 Z" transform="rotate(45, 100, 100)"></path>
+                            <use href="#small-cross-B" transform="rotate(90, 100, 100)"></use> <use href="#small-cross-B" transform="rotate(180, 100, 100)"></use> <use href="#small-cross-B" transform="rotate(270, 100, 100)"></use>
+                            <path id="small-cross-B" d="M 100,35 L 107.5,44.2 L 104,50.1 L 104,70 C 104,75 110,80 110,80 L 90,80 C 90,80 96,75 96,70 L 96,50.1 L 92.5,44.2 Z" transform="rotate(45, 100, 100)"></path>
+                        </g>
+                        <!-- 步骤2: 创建一个遮罩，内容就是上面的模板 -->
+                        <mask id="mask-white-emblem">
+                           <use href="#shape-white-emblem" fill="white"></use>
+                        </mask>
+                    </defs>
+                    <!-- 步骤3: 应用遮罩 -->
+                    <g mask="url(#mask-white-emblem)">
+                        <!-- 底层：一个铺满画布的白色矩形 (未填充部分) -->
+                        <rect x="0" y="0" width="200" height="200" fill="var(--emblem-unfilled-color)"></rect>
+                        <!-- 上层：一个蓝色的矩形，我们将用JS控制它的y和height属性 (填充部分) -->
+                        <rect class="fill-rect" x="0" y="200" width="200" height="0" fill="var(--fill-color)"></rect>
+                    </g>
+                </svg>
+            </div>
+            <div class="控制区">
+                <label>填充:</label>
+                <input type="range" class="fill-slider" min="0" max="100" value="0" step="1">
+                <span class="percentage-display">0%</span>
+            </div>
+        </div>
+
+        <!-- 不死纹章（永生纹章）：形状由脚本按参数实时生成 -->
+        <div class="设计卡片" id="card-undead">
+            <h1>不死纹章</h1>
+            <div class="svg预览区">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+                    <title>不死纹章</title>
+                    <defs>
+                        <g id="shape-undead-emblem">
+                            <path id="undead-main" fill-rule="evenodd" d=""></path>
+                            <path class="undead-sat" d=""></path>
+                            <path class="undead-sat" d=""></path>
+                            <path class="undead-sat" d=""></path>
+                            <path class="undead-sat" d=""></path>
+                        </g>
+                        <mask id="mask-undead-emblem">
+                            <use href="#shape-undead-emblem" fill="white"></use>
+                        </mask>
+                    </defs>
+                    <g mask="url(#mask-undead-emblem)">
+                        <rect x="0" y="0" width="400" height="400" fill="var(--emblem-unfilled-color)"></rect>
+                        <rect class="fill-rect" x="0" y="400" width="400" height="0" fill="var(--fill-color)"></rect>
+                    </g>
+                </svg>
+            </div>
+            <div class="控制区">
+                <label>填充:</label>
+                <input type="range" class="fill-slider" min="0" max="100" value="0" step="1">
+                <span class="percentage-display">0%</span>
+            </div>
+            <div class="参数区">
+                <div class="控制区"><label>十字粗细</label><input type="range" id="u-k" min="20" max="120" value="60" step="1"><span class="percentage-display" id="u-k-v">60</span></div>
+                <div class="控制区"><label>环带宽度</label><input type="range" id="u-ring" min="8" max="60" value="28" step="1"><span class="percentage-display" id="u-ring-v">28</span></div>
+                <div class="控制区"><label>小星大小</label><input type="range" id="u-sat" min="20" max="60" value="40" step="1"><span class="percentage-display" id="u-sat-v">40</span></div>
+                <div class="控制区"><label>小星间距</label><input type="range" id="u-gap" min="0" max="30" value="7" step="0.5"><span class="percentage-display" id="u-gap-v">7</span></div>
+                <div class="控制区"><button type="button" id="u-reset" class="重置按钮">还原原作比例</button></div>
+            </div>
+        </div>
+
+        <!-- 白纹章（饰纹版）：作品中旗/盾上的使用例 -->
+        <div class="设计卡片" id="card-ornate">
+            <h1>白纹章 · 饰纹版</h1>
+            <div class="svg预览区">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+                    <title>白纹章 饰纹版</title>
+                    <defs>
+                        <!-- 白色=实体；纯黑=镂空；半透明黑描边=刻纹（只在实体上可见） -->
+                        
+                        <mask id="mask-ornate-emblem">
+                            <g fill="white">
+                            <path d="M 200,8 L 213,30 Q 210,42 207,52 L 213,56 L 213,61 L 209,65 L 210,100 Q 212,114 226,119 Q 218,125 219,134 Q 224,144 234,148 L 228,160 L 172,160 L 166,148 Q 176,144 181,134 Q 182,125 174,119 Q 188,114 190,100 L 191,65 L 187,61 L 187,56 L 193,52 Q 190,42 187,30 Z" transform="rotate(0 200 200)"></path>
+                            <path d="M 200,48 L 212,70 L 210,77 L 222,73 L 216,84 L 210,92 L 208,104 Q 207,118 208,128 Q 210,140 218,150 L 182,150 Q 190,140 192,128 Q 193,118 192,104 L 190,92 L 184,84 L 178,73 L 190,77 L 188,70 Z" transform="rotate(45 200 200)"></path>
+                            <path d="M 233.90,81.76 A 123 123 0 0 1 318.24,166.10 L 299.97,171.33 A 104 104 0 0 0 228.67,100.03 Z" transform="rotate(0 200 200)"></path>
+                            <path d="M 200,8 L 213,30 Q 210,42 207,52 L 213,56 L 213,61 L 209,65 L 210,100 Q 212,114 226,119 Q 218,125 219,134 Q 224,144 234,148 L 228,160 L 172,160 L 166,148 Q 176,144 181,134 Q 182,125 174,119 Q 188,114 190,100 L 191,65 L 187,61 L 187,56 L 193,52 Q 190,42 187,30 Z" transform="rotate(90 200 200)"></path>
+                            <path d="M 200,48 L 212,70 L 210,77 L 222,73 L 216,84 L 210,92 L 208,104 Q 207,118 208,128 Q 210,140 218,150 L 182,150 Q 190,140 192,128 Q 193,118 192,104 L 190,92 L 184,84 L 178,73 L 190,77 L 188,70 Z" transform="rotate(135 200 200)"></path>
+                            <path d="M 233.90,81.76 A 123 123 0 0 1 318.24,166.10 L 299.97,171.33 A 104 104 0 0 0 228.67,100.03 Z" transform="rotate(90 200 200)"></path>
+                            <path d="M 200,8 L 213,30 Q 210,42 207,52 L 213,56 L 213,61 L 209,65 L 210,100 Q 212,114 226,119 Q 218,125 219,134 Q 224,144 234,148 L 228,160 L 172,160 L 166,148 Q 176,144 181,134 Q 182,125 174,119 Q 188,114 190,100 L 191,65 L 187,61 L 187,56 L 193,52 Q 190,42 187,30 Z" transform="rotate(180 200 200)"></path>
+                            <path d="M 200,48 L 212,70 L 210,77 L 222,73 L 216,84 L 210,92 L 208,104 Q 207,118 208,128 Q 210,140 218,150 L 182,150 Q 190,140 192,128 Q 193,118 192,104 L 190,92 L 184,84 L 178,73 L 190,77 L 188,70 Z" transform="rotate(225 200 200)"></path>
+                            <path d="M 233.90,81.76 A 123 123 0 0 1 318.24,166.10 L 299.97,171.33 A 104 104 0 0 0 228.67,100.03 Z" transform="rotate(180 200 200)"></path>
+                            <path d="M 200,8 L 213,30 Q 210,42 207,52 L 213,56 L 213,61 L 209,65 L 210,100 Q 212,114 226,119 Q 218,125 219,134 Q 224,144 234,148 L 228,160 L 172,160 L 166,148 Q 176,144 181,134 Q 182,125 174,119 Q 188,114 190,100 L 191,65 L 187,61 L 187,56 L 193,52 Q 190,42 187,30 Z" transform="rotate(270 200 200)"></path>
+                            <path d="M 200,48 L 212,70 L 210,77 L 222,73 L 216,84 L 210,92 L 208,104 Q 207,118 208,128 Q 210,140 218,150 L 182,150 Q 190,140 192,128 Q 193,118 192,104 L 190,92 L 184,84 L 178,73 L 190,77 L 188,70 Z" transform="rotate(315 200 200)"></path>
+                            <path d="M 233.90,81.76 A 123 123 0 0 1 318.24,166.10 L 299.97,171.33 A 104 104 0 0 0 228.67,100.03 Z" transform="rotate(270 200 200)"></path>
+                            <circle cx="200" cy="200" r="54"></circle>
+                            <circle cx="219.90" cy="151.96" r="7"></circle>
+                            <circle cx="248.04" cy="180.10" r="7"></circle>
+                            <circle cx="248.04" cy="219.90" r="7"></circle>
+                            <circle cx="219.90" cy="248.04" r="7"></circle>
+                            <circle cx="180.10" cy="248.04" r="7"></circle>
+                            <circle cx="151.96" cy="219.90" r="7"></circle>
+                            <circle cx="151.96" cy="180.10" r="7"></circle>
+                            <circle cx="180.10" cy="151.96" r="7"></circle>
+                            </g>
+                            <circle cx="200" cy="200" r="35" fill="black"></circle>
+                            <g fill="black">
+                            <path d="M 200,114 l 4,6 l -4,6 l -4,-6 Z" transform="rotate(45 200 200)"></path>
+                            <path d="M 200,114 l 4,6 l -4,6 l -4,-6 Z" transform="rotate(135 200 200)"></path>
+                            <path d="M 200,114 l 4,6 l -4,6 l -4,-6 Z" transform="rotate(225 200 200)"></path>
+                            <path d="M 200,114 l 4,6 l -4,6 l -4,-6 Z" transform="rotate(315 200 200)"></path>
+                            <circle cx="224.49" cy="140.87" r="5"></circle>
+                            <circle cx="259.13" cy="175.51" r="5"></circle>
+                            <circle cx="259.13" cy="224.49" r="5"></circle>
+                            <circle cx="224.49" cy="259.13" r="5"></circle>
+                            <circle cx="175.51" cy="259.13" r="5"></circle>
+                            <circle cx="140.87" cy="224.49" r="5"></circle>
+                            <circle cx="140.87" cy="175.51" r="5"></circle>
+                            <circle cx="175.51" cy="140.87" r="5"></circle>
+                            </g>
+                            <g fill="none" stroke="black" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M 200,18 L 200,50 M 200,24 L 206,33 L 200,46 L 194,33 Z M 200,70 L 200,98 M 205,106 Q 208,116 220,120 M 195,106 Q 192,116 180,120 M 205,128 Q 210,140 226,147 M 195,128 Q 190,140 174,147" transform="rotate(0 200 200)"></path>
+                            <path d="M 200,58 L 200,80 M 194,66 L 200,58 L 206,66 M 200,100 L 200,140" transform="rotate(45 200 200)"></path>
+                            <path d="M 241.03,93.11 A 114.5 114.5 0 0 1 306.89,158.97" transform="rotate(0 200 200)"></path>
+                            <path d="M 200,18 L 200,50 M 200,24 L 206,33 L 200,46 L 194,33 Z M 200,70 L 200,98 M 205,106 Q 208,116 220,120 M 195,106 Q 192,116 180,120 M 205,128 Q 210,140 226,147 M 195,128 Q 190,140 174,147" transform="rotate(90 200 200)"></path>
+                            <path d="M 200,58 L 200,80 M 194,66 L 200,58 L 206,66 M 200,100 L 200,140" transform="rotate(135 200 200)"></path>
+                            <path d="M 241.03,93.11 A 114.5 114.5 0 0 1 306.89,158.97" transform="rotate(90 200 200)"></path>
+                            <path d="M 200,18 L 200,50 M 200,24 L 206,33 L 200,46 L 194,33 Z M 200,70 L 200,98 M 205,106 Q 208,116 220,120 M 195,106 Q 192,116 180,120 M 205,128 Q 210,140 226,147 M 195,128 Q 190,140 174,147" transform="rotate(180 200 200)"></path>
+                            <path d="M 200,58 L 200,80 M 194,66 L 200,58 L 206,66 M 200,100 L 200,140" transform="rotate(225 200 200)"></path>
+                            <path d="M 241.03,93.11 A 114.5 114.5 0 0 1 306.89,158.97" transform="rotate(180 200 200)"></path>
+                            <path d="M 200,18 L 200,50 M 200,24 L 206,33 L 200,46 L 194,33 Z M 200,70 L 200,98 M 205,106 Q 208,116 220,120 M 195,106 Q 192,116 180,120 M 205,128 Q 210,140 226,147 M 195,128 Q 190,140 174,147" transform="rotate(270 200 200)"></path>
+                            <path d="M 200,58 L 200,80 M 194,66 L 200,58 L 206,66 M 200,100 L 200,140" transform="rotate(315 200 200)"></path>
+                            <path d="M 241.03,93.11 A 114.5 114.5 0 0 1 306.89,158.97" transform="rotate(270 200 200)"></path>
+                            <circle cx="200" cy="200" r="42"></circle>
+                            <circle cx="200" cy="200" r="49" stroke-dasharray="3 4"></circle>
+                            </g>
+                        </mask>
+                    </defs>
+                    <g>
+                        <g mask="url(#mask-ornate-emblem)">
+                            <rect x="0" y="0" width="400" height="400" fill="var(--ornate-color, var(--emblem-unfilled-color))"></rect>
+                            <rect class="fill-rect" x="0" y="400" width="400" height="0" fill="var(--fill-color)"></rect>
+                        </g>
+                    </g>
+                </svg>
+            </div>
+            <div class="控制区">
+                <label>填充:</label>
+                <input type="range" class="fill-slider" min="0" max="100" value="0" step="1">
+                <span class="percentage-display">0%</span>
+            </div>
+            <div class="参数区">
+                <div class="控制区"><label>绣线配色</label>
+                    <select id="o-material"><option value="#FFFFFF" selected="">白色平面</option><option value="#d9b46a">金线</option><option value="#c8cdd6">银线</option><option value="#b8323a">绯红绣线</option><option value="#3e6fb0">靛青绣线</option></select>
+                </div>
+            </div>
+        </div>
+
+        <!-- 莲花（ENDER LILIES logo 背景花主体） -->
+        <div class="设计卡片">
+            <h1>莲花</h1>
+            <div class="svg预览区">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 480">
+                    <title>莲花</title>
+                    <defs>
+                        <!-- 由后往前画；每片花瓣的黑色描边在遮罩里切出瓣与瓣之间的分隔线 -->
+                        <filter id="lotus-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"></feGaussianBlur></filter>
+                        <linearGradient id="lg0" gradientUnits="userSpaceOnUse" x1="648.0" y1="470.0" x2="581.7" y2="194.3"><stop offset="0" stop-color="rgb(134,134,134)"></stop><stop offset="0.45" stop-color="rgb(191,191,191)"></stop><stop offset="1" stop-color="rgb(222,222,222)"></stop></linearGradient>
+                        <linearGradient id="lg1" gradientUnits="userSpaceOnUse" x1="696.0" y1="470.0" x2="762.3" y2="194.3"><stop offset="0" stop-color="rgb(134,134,134)"></stop><stop offset="0.45" stop-color="rgb(190,190,190)"></stop><stop offset="1" stop-color="rgb(220,220,220)"></stop></linearGradient>
+                        <linearGradient id="lg2" gradientUnits="userSpaceOnUse" x1="618.0" y1="478.0" x2="478.0" y2="246.0"><stop offset="0" stop-color="rgb(135,135,135)"></stop><stop offset="0.45" stop-color="rgb(192,192,192)"></stop><stop offset="1" stop-color="rgb(223,223,223)"></stop></linearGradient>
+                        <linearGradient id="lg3" gradientUnits="userSpaceOnUse" x1="726.0" y1="478.0" x2="866.0" y2="246.0"><stop offset="0" stop-color="rgb(135,135,135)"></stop><stop offset="0.45" stop-color="rgb(192,192,192)"></stop><stop offset="1" stop-color="rgb(223,223,223)"></stop></linearGradient>
+                        <linearGradient id="lg4" gradientUnits="userSpaceOnUse" x1="605.0" y1="488.0" x2="429.3" y2="350.0"><stop offset="0" stop-color="rgb(116,116,116)"></stop><stop offset="0.45" stop-color="rgb(165,165,165)"></stop><stop offset="1" stop-color="rgb(192,192,192)"></stop></linearGradient>
+                        <linearGradient id="lg5" gradientUnits="userSpaceOnUse" x1="739.0" y1="488.0" x2="914.7" y2="350.0"><stop offset="0" stop-color="rgb(114,114,114)"></stop><stop offset="0.45" stop-color="rgb(161,161,161)"></stop><stop offset="1" stop-color="rgb(187,187,187)"></stop></linearGradient>
+                        <linearGradient id="lg6" gradientUnits="userSpaceOnUse" x1="640.0" y1="488.0" x2="543.3" y2="217.3"><stop offset="0" stop-color="rgb(148,148,148)"></stop><stop offset="0.45" stop-color="rgb(211,211,211)"></stop><stop offset="1" stop-color="rgb(244,244,244)"></stop></linearGradient>
+                        <linearGradient id="lg7" gradientUnits="userSpaceOnUse" x1="704.0" y1="488.0" x2="800.7" y2="217.3"><stop offset="0" stop-color="rgb(147,147,147)"></stop><stop offset="0.45" stop-color="rgb(209,209,209)"></stop><stop offset="1" stop-color="rgb(242,242,242)"></stop></linearGradient>
+                        <linearGradient id="lg8" gradientUnits="userSpaceOnUse" x1="612.0" y1="490.0" x2="444.3" y2="275.0"><stop offset="0" stop-color="rgb(143,143,143)"></stop><stop offset="0.45" stop-color="rgb(203,203,203)"></stop><stop offset="1" stop-color="rgb(236,236,236)"></stop></linearGradient>
+                        <linearGradient id="lg9" gradientUnits="userSpaceOnUse" x1="732.0" y1="490.0" x2="899.7" y2="275.0"><stop offset="0" stop-color="rgb(143,143,143)"></stop><stop offset="0.45" stop-color="rgb(203,203,203)"></stop><stop offset="1" stop-color="rgb(236,236,236)"></stop></linearGradient>
+                        <linearGradient id="lg10" gradientUnits="userSpaceOnUse" x1="622.0" y1="496.0" x2="366.4" y2="360.0"><stop offset="0" stop-color="rgb(137,137,137)"></stop><stop offset="0.45" stop-color="rgb(194,194,194)"></stop><stop offset="1" stop-color="rgb(225,225,225)"></stop></linearGradient>
+                        <linearGradient id="lg11" gradientUnits="userSpaceOnUse" x1="722.0" y1="496.0" x2="977.6" y2="360.0"><stop offset="0" stop-color="rgb(140,140,140)"></stop><stop offset="0.45" stop-color="rgb(198,198,198)"></stop><stop offset="1" stop-color="rgb(230,230,230)"></stop></linearGradient>
+                        <linearGradient id="lg12" gradientUnits="userSpaceOnUse" x1="672.0" y1="482.0" x2="672.0" y2="179.7"><stop offset="0" stop-color="rgb(158,158,158)"></stop><stop offset="0.45" stop-color="rgb(224,224,224)"></stop><stop offset="1" stop-color="rgb(255,255,255)"></stop></linearGradient>
+                        <linearGradient id="lg13" gradientUnits="userSpaceOnUse" x1="655.0" y1="498.0" x2="454.0" y2="531.0"><stop offset="0" stop-color="rgb(137,137,137)"></stop><stop offset="0.45" stop-color="rgb(194,194,194)"></stop><stop offset="1" stop-color="rgb(225,225,225)"></stop></linearGradient>
+                        <linearGradient id="lg14" gradientUnits="userSpaceOnUse" x1="689.0" y1="498.0" x2="890.0" y2="531.0"><stop offset="0" stop-color="rgb(137,137,137)"></stop><stop offset="0.45" stop-color="rgb(195,195,195)"></stop><stop offset="1" stop-color="rgb(226,226,226)"></stop></linearGradient>
+                        <linearGradient id="lg15" gradientUnits="userSpaceOnUse" x1="672.0" y1="486.0" x2="672.0" y2="632.0"><stop offset="0" stop-color="rgb(140,140,140)"></stop><stop offset="0.45" stop-color="rgb(198,198,198)"></stop><stop offset="1" stop-color="rgb(230,230,230)"></stop></linearGradient>
+                        <linearGradient id="lg16" gradientUnits="userSpaceOnUse" x1="646.0" y1="492.0" x2="517.0" y2="382.0"><stop offset="0" stop-color="rgb(150,150,150)"></stop><stop offset="0.45" stop-color="rgb(214,214,214)"></stop><stop offset="1" stop-color="rgb(248,248,248)"></stop></linearGradient>
+                        <linearGradient id="lg17" gradientUnits="userSpaceOnUse" x1="698.0" y1="492.0" x2="827.0" y2="382.0"><stop offset="0" stop-color="rgb(151,151,151)"></stop><stop offset="0.45" stop-color="rgb(215,215,215)"></stop><stop offset="1" stop-color="rgb(249,249,249)"></stop></linearGradient>
+                        <linearGradient id="lg18" gradientUnits="userSpaceOnUse" x1="672.0" y1="490.0" x2="672.0" y2="333.0"><stop offset="0" stop-color="rgb(155,155,155)"></stop><stop offset="0.45" stop-color="rgb(220,220,220)"></stop><stop offset="1" stop-color="rgb(255,255,255)"></stop></linearGradient>
+                        <!-- 由后往前画：每片先压一层柔化的暗影（遮挡阴影），再画由瓣根到瓣尖渐亮的花瓣 -->
+                        <mask id="mask-lotus">
+                            <g transform="translate(-347 -165)">
+                                <path d="M 638.2,472.4 Q 651.3,483.8 657.8,467.6 C 679.8,444.9 671.2,369.6 654.6,300.7 C 636.0,223.5 611.2,210.5 581.7,194.3 C 562.9,222.2 546.6,245.0 565.2,322.2 C 581.7,391.2 608.2,462.1 638.2,472.4 Z" fill="url(#lg0)" stroke="black" stroke-opacity="0.5" stroke-width="1.2"></path>
+                                <path d="M 686.2,467.6 Q 692.7,483.8 705.8,472.4 C 735.8,462.1 762.3,391.2 778.8,322.2 C 797.4,245.0 781.1,222.2 762.3,194.3 C 732.8,210.5 708.0,223.5 689.4,300.7 C 672.8,369.6 664.2,444.9 686.2,467.6 Z" fill="black" fill-opacity="0.85" filter="url(#lotus-soft)"></path>
+                                <path d="M 686.2,467.6 Q 692.7,483.8 705.8,472.4 C 735.8,462.1 762.3,391.2 778.8,322.2 C 797.4,245.0 781.1,222.2 762.3,194.3 C 732.8,210.5 708.0,223.5 689.4,300.7 C 672.8,369.6 664.2,444.9 686.2,467.6 Z" fill="url(#lg1)" stroke="black" stroke-opacity="0.5" stroke-width="1.2"></path>
+                                <path d="M 609.1,483.4 Q 625.0,489.6 626.9,472.6 C 642.1,444.4 616.7,383.9 581.7,325.9 C 542.5,260.9 507.5,253.5 478.0,246.0 C 470.9,275.6 461.1,310.0 500.3,374.9 C 535.3,432.9 577.1,483.7 609.1,483.4 Z" fill="black" fill-opacity="0.85" filter="url(#lotus-soft)"></path>
+                                <path d="M 609.1,483.4 Q 625.0,489.6 626.9,472.6 C 642.1,444.4 616.7,383.9 581.7,325.9 C 542.5,260.9 507.5,253.5 478.0,246.0 C 470.9,275.6 461.1,310.0 500.3,374.9 C 535.3,432.9 577.1,483.7 609.1,483.4 Z" fill="url(#lg2)" stroke="black" stroke-opacity="0.5" stroke-width="1.2"></path>
+                                <path d="M 717.1,472.6 Q 719.0,489.6 734.9,483.4 C 766.9,483.7 808.7,432.9 843.7,374.9 C 882.9,310.0 873.1,275.6 866.0,246.0 C 836.5,253.5 801.5,260.9 762.3,325.9 C 727.3,383.9 701.9,444.4 717.1,472.6 Z" fill="black" fill-opacity="0.85" filter="url(#lotus-soft)"></path>
+                                <path d="M 717.1,472.6 Q 719.0,489.6 734.9,483.4 C 766.9,483.7 808.7,432.9 843.7,374.9 C 882.9,310.0 873.1,275.6 866.0,246.0 C 836.5,253.5 801.5,260.9 762.3,325.9 C 727.3,383.9 701.9,444.4 717.1,472.6 Z" fill="url(#lg3)" stroke="black" stroke-opacity="0.5" stroke-width="1.2"></path>
+                                <path d="M 600.9,493.2 Q 613.8,494.9 609.1,482.8 C 609.3,460.8 579.6,429.9 535.7,395.4 C 486.5,356.8 451.1,351.1 429.3,350.0 C 435.6,370.9 449.4,404.0 498.6,442.6 C 542.5,477.1 579.6,498.6 600.9,493.2 Z" fill="black" fill-opacity="0.85" filter="url(#lotus-soft)"></path>
+                                <path d="M 600.9,493.2 Q 613.8,494.9 609.1,482.8 C 609.3,460.8 579.6,429.9 535.7,395.4 C 486.5,356.8 451.1,351.1 429.3,350.0 C 435.6,370.9 449.4,404.0 498.6,442.6 C 542.5,477.1 579.6,498.6 600.9,493.2 Z" fill="url(#lg4)" stroke="black" stroke-opacity="0.5" stroke-width="1.2"></path>
+                                <path d="M 734.9,482.8 Q 730.2,494.9 743.1,493.2 C 764.4,498.6 801.5,477.1 845.4,442.6 C 894.6,404.0 908.4,370.9 914.7,350.0 C 892.9,351.1 857.5,356.8 808.3,395.4 C 764.4,429.9 734.7,460.8 734.9,482.8 Z" fill="black" fill-opacity="0.85" filter="url(#lotus-soft)"></path>
+                                <path d="M 734.9,482.8 Q 730.2,494.9 743.1,493.2 C 764.4,498.6 801.5,477.1 845.4,442.6 C 894.6,404.0 908.4,370.9 914.7,350.0 C 892.9,351.1 857.5,356.8 808.3,395.4 C 764.4,429.9 734.7,460.8 734.9,482.8 Z" fill="url(#lg5)" stroke="black" stroke-opacity="0.5" stroke-width="1.2"></path>
+                                <path d="M 630.5,491.4 Q 644.8,501.5 649.5,484.6 C 668.9,459.4 656.0,395.9 631.8,328.2 C 604.7,252.4 564.0,234.3 543.3,217.3 C 538.0,243.6 518.1,283.4 545.1,359.2 C 569.3,426.9 599.5,484.1 630.5,491.4 Z" fill="black" fill-opacity="0.85" filter="url(#lotus-soft)"></path>
+                                <path d="M 630.5,491.4 Q 644.8,501.5 649.5,484.6 C 668.9,459.4 656.0,395.9 631.8,328.2 C 604.7,252.4 564.0,234.3 543.3,217.3 C 538.0,243.6 518.1,283.4 545.1,359.2 C 569.3,426.9 599.5,484.1 630.5,491.4 Z" fill="url(#lg6)" stroke="black" stroke-opacity="0.5" stroke-width="1.2"></path>
+                                <path d="M 694.5,484.6 Q 699.2,501.5 713.5,491.4 C 744.5,484.1 774.7,426.9 798.9,359.2 C 825.9,283.4 806.0,243.6 800.7,217.3 C 780.0,234.3 739.3,252.4 712.2,328.2 C 688.0,395.9 675.1,459.4 694.5,484.6 Z" fill="black" fill-opacity="0.85" filter="url(#lotus-soft)"></path>
+                                <path d="M 694.5,484.6 Q 699.2,501.5 713.5,491.4 C 744.5,484.1 774.7,426.9 798.9,359.2 C 825.9,283.4 806.0,243.6 800.7,217.3 C 780.0,234.3 739.3,252.4 712.2,328.2 C 688.0,395.9 675.1,459.4 694.5,484.6 Z" fill="url(#lg7)" stroke="black" stroke-opacity="0.5" stroke-width="1.2"></path>
+                                <path d="M 602.6,497.3 Q 620.4,500.8 621.4,482.7 C 636.0,450.5 618.2,410.1 576.3,356.4 C 529.3,296.2 473.0,280.2 444.3,275.0 C 442.4,304.2 444.1,362.6 491.1,422.8 C 533.0,476.6 567.9,503.7 602.6,497.3 Z" fill="black" fill-opacity="0.85" filter="url(#lotus-soft)"></path>
+                                <path d="M 602.6,497.3 Q 620.4,500.8 621.4,482.7 C 636.0,450.5 618.2,410.1 576.3,356.4 C 529.3,296.2 473.0,280.2 444.3,275.0 C 442.4,304.2 444.1,362.6 491.1,422.8 C 533.0,476.6 567.9,503.7 602.6,497.3 Z" fill="url(#lg8)" stroke="black" stroke-opacity="0.5" stroke-width="1.2"></path>
+                                <path d="M 722.6,482.7 Q 723.6,500.8 741.4,497.3 C 776.1,503.7 811.0,476.6 852.9,422.8 C 899.9,362.6 901.6,304.2 899.7,275.0 C 871.0,280.2 814.7,296.2 767.7,356.4 C 725.8,410.1 708.0,450.5 722.6,482.7 Z" fill="black" fill-opacity="0.85" filter="url(#lotus-soft)"></path>
+                                <path d="M 722.6,482.7 Q 723.6,500.8 741.4,497.3 C 776.1,503.7 811.0,476.6 852.9,422.8 C 899.9,362.6 901.6,304.2 899.7,275.0 C 871.0,280.2 814.7,296.2 767.7,356.4 C 725.8,410.1 708.0,450.5 722.6,482.7 Z" fill="url(#lg9)" stroke="black" stroke-opacity="0.5" stroke-width="1.2"></path>
+                                <path d="M 616.6,506.1 Q 634.8,502.8 627.4,485.9 C 626.2,451.1 582.5,416.1 518.6,382.1 C 447.1,344.0 397.1,351.6 366.4,360.0 C 376.6,390.2 398.2,435.8 469.8,473.9 C 533.7,507.9 587.1,524.6 616.6,506.1 Z" fill="black" fill-opacity="0.85" filter="url(#lotus-soft)"></path>
+                                <path d="M 616.6,506.1 Q 634.8,502.8 627.4,485.9 C 626.2,451.1 582.5,416.1 518.6,382.1 C 447.1,344.0 397.1,351.6 366.4,360.0 C 376.6,390.2 398.2,435.8 469.8,473.9 C 533.7,507.9 587.1,524.6 616.6,506.1 Z" fill="url(#lg10)" stroke="black" stroke-opacity="0.5" stroke-width="1.2"></path>
+                                <path d="M 716.6,485.9 Q 709.2,502.8 727.4,506.1 C 756.9,524.6 810.3,507.9 874.2,473.9 C 945.8,435.8 967.4,390.2 977.6,360.0 C 946.9,351.6 896.9,344.0 825.4,382.1 C 761.5,416.1 717.8,451.1 716.6,485.9 Z" fill="black" fill-opacity="0.85" filter="url(#lotus-soft)"></path>
+                                <path d="M 716.6,485.9 Q 709.2,502.8 727.4,506.1 C 756.9,524.6 810.3,507.9 874.2,473.9 C 945.8,435.8 967.4,390.2 977.6,360.0 C 946.9,351.6 896.9,344.0 825.4,382.1 C 761.5,416.1 717.8,451.1 716.6,485.9 Z" fill="url(#lg11)" stroke="black" stroke-opacity="0.5" stroke-width="1.2"></path>
+                                <path d="M 658.4,482.0 Q 672.0,497.1 685.6,482.0 C 721.6,463.9 734.0,391.3 734.0,315.7 C 734.0,231.1 703.0,203.9 672.0,179.7 C 641.0,203.9 610.0,231.1 610.0,315.7 C 610.0,391.3 622.4,463.9 658.4,482.0 Z" fill="black" fill-opacity="0.85" filter="url(#lotus-soft)"></path>
+                                <path d="M 658.4,482.0 Q 672.0,497.1 685.6,482.0 C 721.6,463.9 734.0,391.3 734.0,315.7 C 734.0,231.1 703.0,203.9 672.0,179.7 C 641.0,203.9 610.0,231.1 610.0,315.7 C 610.0,391.3 622.4,463.9 658.4,482.0 Z" fill="url(#lg12)" stroke="black" stroke-opacity="0.5" stroke-width="1.2"></path>
+                                <path d="M 656.7,508.4 Q 665.0,496.4 653.3,487.6 C 636.7,462.1 580.3,461.6 530.0,469.9 C 473.8,479.1 469.3,523.8 454.0,531.0 C 470.8,532.9 489.3,573.8 545.6,564.6 C 595.8,556.4 649.2,537.9 656.7,508.4 Z" fill="black" fill-opacity="0.85" filter="url(#lotus-soft)"></path>
+                                <path d="M 656.7,508.4 Q 665.0,496.4 653.3,487.6 C 636.7,462.1 580.3,461.6 530.0,469.9 C 473.8,479.1 469.3,523.8 454.0,531.0 C 470.8,532.9 489.3,573.8 545.6,564.6 C 595.8,556.4 649.2,537.9 656.7,508.4 Z" fill="url(#lg13)" stroke="black" stroke-opacity="0.5" stroke-width="1.2"></path>
+                                <path d="M 690.7,487.6 Q 679.0,496.4 687.3,508.4 C 694.8,537.9 748.2,556.4 798.4,564.6 C 854.7,573.8 873.2,532.9 890.0,531.0 C 874.7,523.8 870.2,479.1 814.0,469.9 C 763.7,461.6 707.3,462.1 690.7,487.6 Z" fill="black" fill-opacity="0.85" filter="url(#lotus-soft)"></path>
+                                <path d="M 690.7,487.6 Q 679.0,496.4 687.3,508.4 C 694.8,537.9 748.2,556.4 798.4,564.6 C 854.7,573.8 873.2,532.9 890.0,531.0 C 874.7,523.8 870.2,479.1 814.0,469.9 C 763.7,461.6 707.3,462.1 690.7,487.6 Z" fill="url(#lg14)" stroke="black" stroke-opacity="0.5" stroke-width="1.2"></path>
+                                <path d="M 686.1,486.0 Q 672.0,478.7 657.9,486.0 C 620.8,494.8 608.0,509.8 608.0,546.3 C 608.0,587.2 650.9,620.3 672.0,632.0 C 693.1,620.3 736.0,587.2 736.0,546.3 C 736.0,509.8 723.2,494.8 686.1,486.0 Z" fill="black" fill-opacity="0.85" filter="url(#lotus-soft)"></path>
+                                <path d="M 686.1,486.0 Q 672.0,478.7 657.9,486.0 C 620.8,494.8 608.0,509.8 608.0,546.3 C 608.0,587.2 650.9,620.3 672.0,632.0 C 693.1,620.3 736.0,587.2 736.0,546.3 C 736.0,509.8 723.2,494.8 686.1,486.0 Z" fill="url(#lg15)" stroke="black" stroke-opacity="0.5" stroke-width="1.2"></path>
+                                <path d="M 639.0,500.2 Q 652.5,497.5 653.0,483.8 C 663.7,455.6 643.0,425.0 610.7,397.5 C 574.6,366.7 542.6,372.9 517.0,382.0 C 512.1,408.7 511.0,441.3 547.1,472.1 C 579.4,499.6 612.8,515.2 639.0,500.2 Z" fill="black" fill-opacity="0.85" filter="url(#lotus-soft)"></path>
+                                <path d="M 639.0,500.2 Q 652.5,497.5 653.0,483.8 C 663.7,455.6 643.0,425.0 610.7,397.5 C 574.6,366.7 542.6,372.9 517.0,382.0 C 512.1,408.7 511.0,441.3 547.1,472.1 C 579.4,499.6 612.8,515.2 639.0,500.2 Z" fill="url(#lg16)" stroke="black" stroke-opacity="0.5" stroke-width="1.2"></path>
+                                <path d="M 691.0,483.8 Q 691.5,497.5 705.0,500.2 C 731.2,515.2 764.6,499.6 796.9,472.1 C 833.0,441.3 831.9,408.7 827.0,382.0 C 801.4,372.9 769.4,366.7 733.3,397.5 C 701.0,425.0 680.3,455.6 691.0,483.8 Z" fill="black" fill-opacity="0.85" filter="url(#lotus-soft)"></path>
+                                <path d="M 691.0,483.8 Q 691.5,497.5 705.0,500.2 C 731.2,515.2 764.6,499.6 796.9,472.1 C 833.0,441.3 831.9,408.7 827.0,382.0 C 801.4,372.9 769.4,366.7 733.3,397.5 C 701.0,425.0 680.3,455.6 691.0,483.8 Z" fill="url(#lg17)" stroke="black" stroke-opacity="0.5" stroke-width="1.2"></path>
+                                <path d="M 660.6,490.0 Q 672.0,497.9 683.4,490.0 C 713.6,480.6 724.0,453.9 724.0,414.6 C 724.0,370.7 695.4,345.6 672.0,333.0 C 648.6,345.6 620.0,370.7 620.0,414.6 C 620.0,453.9 630.4,480.6 660.6,490.0 Z" fill="black" fill-opacity="0.85" filter="url(#lotus-soft)"></path>
+                                <path d="M 660.6,490.0 Q 672.0,497.9 683.4,490.0 C 713.6,480.6 724.0,453.9 724.0,414.6 C 724.0,370.7 695.4,345.6 672.0,333.0 C 648.6,345.6 620.0,370.7 620.0,414.6 C 620.0,453.9 630.4,480.6 660.6,490.0 Z" fill="url(#lg18)" stroke="black" stroke-opacity="0.5" stroke-width="1.2"></path>
+                            </g>
+                        </mask>
+                    </defs>
+                    <g mask="url(#mask-lotus)">
+                        <rect x="0" y="0" width="650" height="480" fill="var(--emblem-unfilled-color)"></rect>
+                        <rect class="fill-rect" x="0" y="480" width="650" height="0" fill="var(--fill-color)"></rect>
+                    </g>
+                </svg>
+            </div>
+            <div class="控制区">
+                <label>填充:</label>
+                <input type="range" class="fill-slider" min="0" max="100" value="0" step="1">
+                <span class="percentage-display">0%</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.设计卡片').forEach(card => {
+                const slider = card.querySelector('.fill-slider');
+                const percentageDisplay = card.querySelector('.percentage-display');
+                const fillRect = card.querySelector('.fill-rect');
+                const svgElement = card.querySelector('svg');
+                
+                // 动态获取SVG的viewBox高度，使代码更通用
+                const viewBoxHeight = svgElement.viewBox.baseVal.height;
+
+                const updateFill = (value) => {
+                    const percentage = parseInt(value, 10);
+                    
+                    // --- 核心物理模拟逻辑 ---
+                    // 计算填充矩形的高度
+                    const fillHeight = viewBoxHeight * (percentage / 100);
+                    // 计算填充矩形的Y坐标 (从底部开始)
+                    const yPosition = viewBoxHeight - fillHeight;
+
+                    // 设置蓝色矩形的y和height属性
+                    fillRect.setAttribute('y', yPosition);
+                    fillRect.setAttribute('height', fillHeight);
+
+                    percentageDisplay.textContent = `${percentage}%`;
+                };
+
+                slider.addEventListener('input', (event) => {
+                    updateFill(event.target.value);
+                });
+
+                // 初始化
+                updateFill(slider.value);
+            });
+        });
+    </script>
+
+
+    <script>
+    // ===== 不死纹章：参数化生成 =====
+    (() => {
+        const C = 200, R = 188, PULL = 3;
+        const $ = id => document.getElementById(id);
+        const f = n => n.toFixed(2);
+        const DEF = { k: 60, ring: 28, sat: 40, gap: 7 };
+
+        // 主星外缘（单象限，绝对坐标）：三次贝塞尔 (0,R) -> (0,k),(k,0) -> (R,0)
+        const outerAt = (k, t) => {
+            const u = 1 - t;
+            return [3*u*t*t*k + t*t*t*R, u*u*u*R + 3*u*u*t*k];
+        };
+        // 给定 x，求外缘的 y（外缘在该象限单调）
+        const outerY = (k, x) => {
+            let lo = 0, hi = 1;
+            for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (outerAt(k, m)[0] < x) lo = m; else hi = m; }
+            return outerAt(k, (lo + hi) / 2)[1];
+        };
+        // 镂空与外缘的最小间隙（采样）
+        const holeGap = (k, h) => {
+            const q = h / 2 - PULL; let g = Infinity;
+            for (let i = 0; i <= 40; i++) {
+                const t = i / 40, u = 1 - t;
+                const x = 2*u*t*q + t*t*h, y = u*u*h + 2*u*t*q;
+                g = Math.min(g, outerY(k, x) - y);
+            }
+            return g;
+        };
+
+        const mainPath = (k, h) => {
+            const q = h / 2 - PULL;
+            const outer = `M ${C},${C-R} C ${C},${C-k} ${C+k},${C} ${C+R},${C} C ${C+k},${C} ${C},${C+k} ${C},${C+R} C ${C},${C+k} ${C-k},${C} ${C-R},${C} C ${C-k},${C} ${C},${C-k} ${C},${C-R} Z`;
+            const hole = `M ${C},${f(C-h)} Q ${f(C+q)},${f(C-q)} ${f(C+h)},${C} Q ${f(C+q)},${f(C+q)} ${C},${f(C+h)} Q ${f(C-q)},${f(C+q)} ${f(C-h)},${C} Q ${f(C-q)},${f(C-q)} ${C},${f(C-h)} Z`;
+            return outer + ' ' + hole;
+        };
+
+        // 小星：X 形，4 个尖在对角线，4 个内凹点在轴上，边略内凹
+        const satPath = L => {
+            const w = L * 0.325, bow = L * 0.0625;
+            const tips = [[-L,-L],[L,-L],[L,L],[-L,L]], inn = [[0,-w],[w,0],[0,w],[-w,0]];
+            let d = `M ${-L},${-L}`;
+            for (let i = 0; i < 4; i++) {
+                for (const [p, q] of [[tips[i], inn[i]], [inn[i], tips[(i+1)%4]]]) {
+                    const mx = (p[0]+q[0])/2, my = (p[1]+q[1])/2, n = Math.hypot(mx, my) || 1;
+                    d += ` Q ${f(mx - mx/n*bow)},${f(my - my/n*bow)} ${q[0]},${q[1]}`;
+                }
+            }
+            return d + ' Z';
+        };
+
+        const update = () => {
+            const k = +$('u-k').value, ring = +$('u-ring').value, L = +$('u-sat').value, gap = +$('u-gap').value;
+            $('u-k-v').textContent = k; $('u-ring-v').textContent = ring; $('u-sat-v').textContent = L; $('u-gap-v').textContent = gap;
+
+            const edge = (R + 3*k) / 8;                 // 外缘在对角线上的位置
+            let h = 2 * (edge - ring / Math.SQRT2) + PULL; // 按环带宽度反推镂空大小
+            h = Math.max(10, h);
+            while (h > 10 && holeGap(k, h) < 4) h -= 0.5;   // 防止镂空把细十字切断
+            $('undead-main').setAttribute('d', mainPath(k, h));
+
+            const d = edge + L + gap / Math.SQRT2; // 小星内尖与主星边缘保持 gap 的间距（沿对角线）
+            const sp = satPath(L);
+            document.querySelectorAll('.undead-sat').forEach((el, i) => {
+                const sx = i % 2 ? 1 : -1, sy = i < 2 ? -1 : 1;
+                el.setAttribute('d', sp);
+                el.setAttribute('transform', `translate(${f(C + sx*d)} ${f(C + sy*d)})`);
+            });
+        };
+        ['u-k','u-ring','u-sat','u-gap'].forEach(id => $(id).addEventListener('input', update));
+        $('u-reset').addEventListener('click', () => {
+            $('u-k').value = DEF.k; $('u-ring').value = DEF.ring; $('u-sat').value = DEF.sat; $('u-gap').value = DEF.gap; update();
+        });
+        update();
+    })();
+
+    // ===== 饰纹版：绣线配色 =====
+    (() => {
+        const sel = document.getElementById('o-material');
+        const card = document.getElementById('card-ornate');
+        const apply = () => card.style.setProperty('--ornate-color', sel.value);
+        sel.addEventListener('change', apply); apply();
+    })();
+
+    </script>
+
+    <script>
+    // ===== 每张卡片：导出当前状态为 SVG（英文文件名） =====
+    (() => {
+        const NAMES = { '白纹章': 'white-crest', '不死纹章': 'undying-crest', '白纹章 · 饰纹版': 'white-crest-embroidered', '莲花': 'ender-lilies-lotus' };
+        const resolveVars = (text, el) => {
+            const cs = getComputedStyle(el);
+            let prev;
+            do { prev = text;
+                text = text.replace(/var\((--[\w-]+)(?:\s*,\s*([^()]*|[^()]*\([^()]*\)[^()]*))?\)/g, (m, name, fb) => {
+                    const v = cs.getPropertyValue(name).trim(); return v || (fb ? fb.trim() : 'none'); });
+            } while (text !== prev);
+            return text;
+        };
+        document.querySelectorAll('.设计卡片').forEach(card => {
+            const svg = card.querySelector('svg'); if (!svg) return;
+            const title = card.querySelector('h1').textContent.trim();
+            const base = NAMES[title] || 'ender-lilies-emblem';
+            const btn = document.createElement('button');
+            btn.type = 'button'; btn.className = '导出按钮'; btn.textContent = '导出 SVG';
+            btn.title = base + '.svg';
+            btn.onclick = () => {
+                const clone = svg.cloneNode(true);
+                const vb = svg.viewBox.baseVal;
+                clone.setAttribute('width', vb.width); clone.setAttribute('height', vb.height);
+                clone.removeAttribute('class'); clone.removeAttribute('style');
+                const text = '<?xml version="1.0" encoding="UTF-8"?>\n' + resolveVars(new XMLSerializer().serializeToString(clone), card);
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(new Blob([text], { type: 'image/svg+xml' }));
+                a.download = base + '.svg'; document.body.appendChild(a); a.click();
+                setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+            };
+            card.appendChild(btn);
+        });
+    })();
+    </script>
+
+</body></html>
